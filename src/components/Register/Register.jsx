@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-export default function Register() {
+export default function Register(props) {
+  // onRegister viene de App: Register solo recoge los datos, la petición a la API ocurre en App
+  const { onRegister } = props;
+
   // componentes controlados: React guarda lo que el usuario escribe en cada campo
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,7 +20,7 @@ export default function Register() {
   function handleSubmit(evt) {
     // evita que el navegador recargue la página al enviar el formulario
     evt.preventDefault();
-    // la petición de registro se conectará después, con las funciones de utils/auth.js
+    onRegister(email, password);
   }
 
   return (

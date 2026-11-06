@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import Header from './Header/Header.jsx';
 import Main from './Main/Main.jsx';
 import Footer from './Footer/Footer.jsx';
 import ProtectedRoute from './ProtectedRoute/ProtectedRoute.jsx';
 import Login from './Login/Login.jsx';
 import Register from './Register/Register.jsx';
+import InfoTooltip from './InfoTooltip/InfoTooltip.jsx';
 import api from '../utils/api.js';
+// "* as auth" agrupa todas las funciones exportadas de auth.js en un objeto: auth.register, auth.authorize...
+import * as auth from '../utils/auth.js';
 import CurrentUserContext from '../contexts/CurrentUserContext.js';
 
 /* App concentra todo el estado de la aplicación y es el único componente
@@ -19,6 +22,12 @@ function App() {
   /* indica si el usuario inició sesión; empieza en false, así que por ahora siempre
   se redirige a /signin. la función para cambiarlo se añadirá con el inicio de sesión */
   const [isLoggedIn] = useState(false);
+  // estado del InfoTooltip: si está abierto y si debe mostrar éxito o error
+  const [isInfoTooltipOpen, setIsInfoTooltipOpen] = useState(false);
+  const [isRegisterSuccess, setIsRegisterSuccess] = useState(false);
+
+  // useNavigate devuelve una función para cambiar de ruta desde el código, sin que el usuario haga clic
+  const navigate = useNavigate();
 
   /* el array de dependencias vacío hace que la carga inicial ocurra una sola vez, al montar.
   sin él, cada setState provocaría otro renderizado y otra petición, en bucle infinito */
@@ -35,6 +44,29 @@ function App() {
         console.error(err);
       });
   }, []);
+
+  /* en los dos casos se abre el InfoTooltip; lo único que cambia es si muestra éxito o error */
+  function handleRegister(email, password) {
+    auth
+      .register(email, password)
+      .then(() => {
+        setIsRegisterSuccess(true);
+        setIsInfoTooltipOpen(true);
+      })
+      .catch((err) => {
+        console.error(err);
+        setIsRegisterSuccess(false);
+        setIsInfoTooltipOpen(true);
+      });
+  }
+
+  function handleCloseInfoTooltip() {
+    setIsInfoTooltipOpen(false);
+    // tras un registro exitoso, el siguiente paso natural es iniciar sesión
+    if (isRegisterSuccess) {
+      navigate('/signin');
+    }
+  }
 
   function handleOpenPopup(popupToOpen) {
     setPopup(popupToOpen);
@@ -143,11 +175,15 @@ function App() {
             }
           />
           <Route path="/signin" element={<Login />} />
-          <Route path="/signup" element={<Register />} />
+          <Route path="/signup" element={<Register onRegister={handleRegister} />} />
           {/* "*" atrapa cualquier otra ruta: el usuario autorizado va a /, el resto a /signin */}
           <Route path="*" element={<Navigate to={isLoggedIn ? '/' : '/signin'} replace />} />
         </Routes>
         <Footer />
+        {/* el InfoTooltip vive en App porque es App quien sabe si el registro salió bien o mal */}
+        {isInfoTooltipOpen && (
+          <InfoTooltip isSuccess={isRegisterSuccess} onClose={handleCloseInfoTooltip} />
+        )}
       </div>
     </CurrentUserContext.Provider>
   );
