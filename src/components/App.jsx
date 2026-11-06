@@ -123,7 +123,8 @@ function App() {
       value={{ currentUser, handleUpdateUser, handleUpdateAvatar, handleAddPlaceSubmit }}
     >
       <div className="page">
-        <Header />
+        {/* email y onSignOut se pasarán cuando conectemos el inicio de sesión con la API */}
+        <Header isLoggedIn={isLoggedIn} />
         {/* Routes revisa la URL actual y renderiza solo el Route cuyo path coincide */}
         <Routes>
           <Route

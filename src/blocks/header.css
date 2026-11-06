@@ -3,11 +3,56 @@
   max-width: 880px;
   width: 100%;
   display: flex;
-  flex-direction: column;
+  /* el logo a la izquierda y el enlace o los datos del usuario a la derecha */
+  justify-content: space-between;
   align-items: flex-start;
   margin-top: 45px;
   margin-bottom: 40px;
   border-bottom: 1px solid #545454;
+}
+
+/* en el diseño, el texto de la derecha queda 6px más abajo que el borde superior del logo */
+.header__link,
+.header__user {
+  margin-top: 6px;
+}
+
+.header__link,
+.header__email,
+.header__button {
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.header__link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.header__user {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header__email {
+  margin: 0;
+  font-weight: 500;
+  color: #fff;
+}
+
+.header__button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #a9a9a9;
+  cursor: pointer;
+}
+
+.header__link:hover,
+.header__button:hover {
+  opacity: 0.6;
 }
 
 @media screen and (max-width: 880px) {
