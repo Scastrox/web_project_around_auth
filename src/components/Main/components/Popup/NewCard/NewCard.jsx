@@ -21,7 +21,13 @@ export default function NewCard() {
   }
 
   return (
-    <form className="popup__form popup__add-form" name="add-form" id="add-form" noValidate onSubmit={handleSubmit}>
+    <form
+      className="popup__form popup__add-form"
+      name="add-form"
+      id="add-form"
+      noValidate
+      onSubmit={handleSubmit}
+    >
       <fieldset className="popup__form-fieldset">
         <input
           className="popup__form-field-input popup__add-form-field-title"

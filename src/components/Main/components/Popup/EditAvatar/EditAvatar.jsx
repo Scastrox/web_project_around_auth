@@ -14,7 +14,13 @@ export default function EditAvatar() {
   }
 
   return (
-    <form className="popup__form" name="avatar-form" id="avatar-form" noValidate onSubmit={handleSubmit}>
+    <form
+      className="popup__form"
+      name="avatar-form"
+      id="avatar-form"
+      noValidate
+      onSubmit={handleSubmit}
+    >
       <fieldset className="popup__form-fieldset">
         <input
           className="popup__form-field-input"

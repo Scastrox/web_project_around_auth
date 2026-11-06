@@ -26,7 +26,12 @@ export default function Popup(props) {
     <div className="popup" onClick={handleOverlayClick}>
       {/* el popup de imagen no lleva título y usa su propio contenedor */}
       <div className={title ? 'popup__container' : 'popup__image'}>
-        <button aria-label="Cerrar ventana emergente" className="popup__close-button" type="button" onClick={onClose} />
+        <button
+          aria-label="Cerrar ventana emergente"
+          className="popup__close-button"
+          type="button"
+          onClick={onClose}
+        />
         {title && <h2 className="popup__form-title">{title}</h2>}
         {children}
       </div>

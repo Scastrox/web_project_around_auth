@@ -20,7 +20,11 @@ export default function Main(props) {
         <div className="profile__container">
           <div className="profile__content">
             <div className="profile__avatar">
-              <img className="profile__picture" src={currentUser.avatar} alt="Foto de perfil del usuario" />
+              <img
+                className="profile__picture"
+                src={currentUser.avatar}
+                alt="Foto de perfil del usuario"
+              />
               <button
                 aria-label="Cambiar foto de perfil"
                 className="profile__avatar-edit-button"

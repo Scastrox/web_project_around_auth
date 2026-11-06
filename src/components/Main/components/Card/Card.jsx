@@ -30,7 +30,12 @@ export default function Card(props) {
 
   return (
     <div className="gallery__card">
-      <img className="gallery__card-image" src={link} alt={name} onClick={() => onOpenPopup(imageComponent)} />
+      <img
+        className="gallery__card-image"
+        src={link}
+        alt={name}
+        onClick={() => onOpenPopup(imageComponent)}
+      />
       {isOwn && (
         <button
           aria-label="Eliminar tarjeta"
@@ -41,7 +46,12 @@ export default function Card(props) {
       )}
       <div className="gallery__card-info">
         <h2 className="gallery__card-title">{name}</h2>
-        <button aria-label="Me gusta" className={cardLikeButtonClassName} type="button" onClick={handleLikeClick} />
+        <button
+          aria-label="Me gusta"
+          className={cardLikeButtonClassName}
+          type="button"
+          onClick={handleLikeClick}
+        />
       </div>
     </div>
   );
