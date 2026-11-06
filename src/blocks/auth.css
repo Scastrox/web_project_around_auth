@@ -84,3 +84,30 @@
 .auth__link:hover {
   opacity: 0.6;
 }
+
+@media screen and (max-width: 880px) {
+  /* el formulario mide 260px en el diseño móvil: deja 30px libres a cada lado en una pantalla de 320px */
+  .auth {
+    max-width: 260px;
+    /* el encabezado ya deja 36px debajo; con estos 3px el título queda a 40px de la línea, como en Figma */
+    margin-top: 3px;
+  }
+
+  .auth__title {
+    margin-bottom: 40px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .auth__button {
+    height: 46px;
+    margin: 173px 0 20px;
+    font-size: 16px;
+    line-height: 19px;
+  }
+
+  .auth__text {
+    font-size: 12px;
+    line-height: 15px;
+  }
+}

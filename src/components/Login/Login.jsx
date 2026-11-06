@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-export default function Login() {
+export default function Login(props) {
+  // onLogin viene de App: Login solo recoge los datos, la petición a la API ocurre en App
+  const { onLogin } = props;
+
   // componentes controlados: React guarda lo que el usuario escribe en cada campo
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,7 +20,7 @@ export default function Login() {
   function handleSubmit(evt) {
     // evita que el navegador recargue la página al enviar el formulario
     evt.preventDefault();
-    // la petición de inicio de sesión se conectará después, con las funciones de utils/auth.js
+    onLogin(email, password);
   }
 
   return (

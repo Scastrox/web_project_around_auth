@@ -19,12 +19,20 @@ function App() {
   // popup guarda el objeto { title, children } de la ventana abierta, o null si no hay ninguna
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
-  /* indica si el usuario inició sesión; empieza en false, así que por ahora siempre
-  se redirige a /signin. la función para cambiarlo se añadirá con el inicio de sesión */
-  const [isLoggedIn] = useState(false);
-  // estado del InfoTooltip: si está abierto y si debe mostrar éxito o error
+  // indica si el usuario inició sesión; ProtectedRoute lo usa para dejarlo pasar a / o mandarlo a /signin
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  // estado del InfoTooltip: si está abierto y si debe mostrar éxito o error (se usa en registro y en login)
   const [isInfoTooltipOpen, setIsInfoTooltipOpen] = useState(false);
-  const [isRegisterSuccess, setIsRegisterSuccess] = useState(false);
+  const [isTooltipSuccess, setIsTooltipSuccess] = useState(false);
+  // email del usuario autenticado, para mostrarlo en el encabezado
+  const [userEmail, setUserEmail] = useState('');
+  /* si al abrir la app hay un token guardado, hay que preguntarle al servidor si sigue siendo válido.
+  mientras llega la respuesta, isCheckingToken es true y no se dibujan las rutas: así ProtectedRoute
+  no manda a /signin a un usuario que sí tiene sesión.
+  la función dentro de useState solo se ejecuta en el primer renderizado para calcular el valor inicial */
+  const [isCheckingToken, setIsCheckingToken] = useState(
+    () => localStorage.getItem('jwt') !== null
+  );
 
   // useNavigate devuelve una función para cambiar de ruta desde el código, sin que el usuario haga clic
   const navigate = useNavigate();
@@ -45,25 +53,78 @@ function App() {
       });
   }, []);
 
+  // al montar App, recupera la sesión si hay un token guardado de una visita anterior
+  useEffect(() => {
+    const token = localStorage.getItem('jwt');
+    if (!token) {
+      return;
+    }
+
+    auth
+      .checkToken(token)
+      .then((res) => {
+        setUserEmail(res.data.email);
+        setIsLoggedIn(true);
+      })
+      .catch((err) => {
+        // el token caducó o no es válido: lo borramos para no volver a intentarlo
+        console.error(err);
+        localStorage.removeItem('jwt');
+      })
+      .finally(() => {
+        // finally se ejecuta tanto si la petición salió bien como si falló
+        setIsCheckingToken(false);
+      });
+  }, []);
+
   /* en los dos casos se abre el InfoTooltip; lo único que cambia es si muestra éxito o error */
   function handleRegister(email, password) {
     auth
       .register(email, password)
       .then(() => {
-        setIsRegisterSuccess(true);
+        setIsTooltipSuccess(true);
         setIsInfoTooltipOpen(true);
       })
       .catch((err) => {
         console.error(err);
-        setIsRegisterSuccess(false);
+        setIsTooltipSuccess(false);
         setIsInfoTooltipOpen(true);
       });
+  }
+
+  function handleLogin(email, password) {
+    auth
+      .authorize(email, password)
+      .then((data) => {
+        if (data.token) {
+          /* localStorage guarda datos en el navegador y sobreviven a recargar la página;
+          lo usaremos para recordar la sesión cuando el usuario vuelva */
+          localStorage.setItem('jwt', data.token);
+          setUserEmail(email);
+          setIsLoggedIn(true);
+          navigate('/');
+        }
+      })
+      .catch((err) => {
+        // según el diseño de Figma, un inicio de sesión fallido también muestra el InfoTooltip de error
+        console.error(err);
+        setIsTooltipSuccess(false);
+        setIsInfoTooltipOpen(true);
+      });
+  }
+
+  // cerrar sesión deshace lo que hizo handleLogin: borra el token y limpia el estado
+  function handleSignOut() {
+    localStorage.removeItem('jwt');
+    setIsLoggedIn(false);
+    setUserEmail('');
+    navigate('/signin');
   }
 
   function handleCloseInfoTooltip() {
     setIsInfoTooltipOpen(false);
     // tras un registro exitoso, el siguiente paso natural es iniciar sesión
-    if (isRegisterSuccess) {
+    if (isTooltipSuccess) {
       navigate('/signin');
     }
   }
@@ -148,6 +209,11 @@ function App() {
       });
   }
 
+  // mientras se valida el token no mostramos nada; la respuesta suele tardar una fracción de segundo
+  if (isCheckingToken) {
+    return null;
+  }
+
   return (
     /* por contexto viajan los datos y funciones que necesitan los formularios, que están anidados varios niveles
     más abajo; por props va lo que Main usa directamente para renderizar */
@@ -155,8 +221,7 @@ function App() {
       value={{ currentUser, handleUpdateUser, handleUpdateAvatar, handleAddPlaceSubmit }}
     >
       <div className="page">
-        {/* email y onSignOut se pasarán cuando conectemos el inicio de sesión con la API */}
-        <Header isLoggedIn={isLoggedIn} />
+        <Header isLoggedIn={isLoggedIn} email={userEmail} onSignOut={handleSignOut} />
         {/* Routes revisa la URL actual y renderiza solo el Route cuyo path coincide */}
         <Routes>
           <Route
@@ -174,7 +239,7 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/signin" element={<Login />} />
+          <Route path="/signin" element={<Login onLogin={handleLogin} />} />
           <Route path="/signup" element={<Register onRegister={handleRegister} />} />
           {/* "*" atrapa cualquier otra ruta: el usuario autorizado va a /, el resto a /signin */}
           <Route path="*" element={<Navigate to={isLoggedIn ? '/' : '/signin'} replace />} />
@@ -182,7 +247,7 @@ function App() {
         <Footer />
         {/* el InfoTooltip vive en App porque es App quien sabe si el registro salió bien o mal */}
         {isInfoTooltipOpen && (
-          <InfoTooltip isSuccess={isRegisterSuccess} onClose={handleCloseInfoTooltip} />
+          <InfoTooltip isSuccess={isTooltipSuccess} onClose={handleCloseInfoTooltip} />
         )}
       </div>
     </CurrentUserContext.Provider>
