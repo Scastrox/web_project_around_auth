@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Header from './Header/Header.jsx';
 import Main from './Main/Main.jsx';
 import Footer from './Footer/Footer.jsx';
+import ProtectedRoute from './ProtectedRoute/ProtectedRoute.jsx';
+import Login from './Login/Login.jsx';
 import api from '../utils/api.js';
 import CurrentUserContext from '../contexts/CurrentUserContext.js';
 
@@ -12,6 +15,9 @@ function App() {
   // popup guarda el objeto { title, children } de la ventana abierta, o null si no hay ninguna
   const [popup, setPopup] = useState(null);
   const [cards, setCards] = useState([]);
+  /* indica si el usuario inició sesión; empieza en false, así que por ahora siempre
+  se redirige a /signin. la función para cambiarlo se añadirá con el inicio de sesión */
+  const [isLoggedIn] = useState(false);
 
   /* el array de dependencias vacío hace que la carga inicial ocurra una sola vez, al montar.
   sin él, cada setState provocaría otro renderizado y otra petición, en bucle infinito */
@@ -117,14 +123,28 @@ function App() {
     >
       <div className="page">
         <Header />
-        <Main
-          popup={popup}
-          onOpenPopup={handleOpenPopup}
-          onClosePopup={handleClosePopup}
-          cards={cards}
-          onCardLike={handleCardLike}
-          onCardDelete={handleCardDelete}
-        />
+        {/* Routes revisa la URL actual y renderiza solo el Route cuyo path coincide */}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute isLoggedIn={isLoggedIn}>
+                <Main
+                  popup={popup}
+                  onOpenPopup={handleOpenPopup}
+                  onClosePopup={handleClosePopup}
+                  cards={cards}
+                  onCardLike={handleCardLike}
+                  onCardDelete={handleCardDelete}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/signin" element={<Login />} />
+          <Route path="/signup" element={<h2>Regístrate</h2>} />
+          {/* "*" atrapa cualquier otra ruta: el usuario autorizado va a /, el resto a /signin */}
+          <Route path="*" element={<Navigate to={isLoggedIn ? '/' : '/signin'} replace />} />
+        </Routes>
         <Footer />
       </div>
     </CurrentUserContext.Provider>
