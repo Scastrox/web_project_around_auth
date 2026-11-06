@@ -5,6 +5,7 @@ import Main from './Main/Main.jsx';
 import Footer from './Footer/Footer.jsx';
 import ProtectedRoute from './ProtectedRoute/ProtectedRoute.jsx';
 import Login from './Login/Login.jsx';
+import Register from './Register/Register.jsx';
 import api from '../utils/api.js';
 import CurrentUserContext from '../contexts/CurrentUserContext.js';
 
@@ -141,7 +142,7 @@ function App() {
             }
           />
           <Route path="/signin" element={<Login />} />
-          <Route path="/signup" element={<h2>Regístrate</h2>} />
+          <Route path="/signup" element={<Register />} />
           {/* "*" atrapa cualquier otra ruta: el usuario autorizado va a /, el resto a /signin */}
           <Route path="*" element={<Navigate to={isLoggedIn ? '/' : '/signin'} replace />} />
         </Routes>

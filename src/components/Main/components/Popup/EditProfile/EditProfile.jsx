@@ -21,7 +21,13 @@ export default function EditProfile() {
   }
 
   return (
-    <form className="popup__form" name="profile-form" id="profile-form" noValidate onSubmit={handleSubmit}>
+    <form
+      className="popup__form"
+      name="profile-form"
+      id="profile-form"
+      noValidate
+      onSubmit={handleSubmit}
+    >
       <fieldset className="popup__form-fieldset">
         <input
           className="popup__form-field-input popup__form-field-name"
