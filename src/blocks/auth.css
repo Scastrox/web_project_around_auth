@@ -23,6 +23,8 @@
 }
 
 .auth__input {
+  /* block evita el espacio extra que el navegador deja alrededor de los elementos inline */
+  display: block;
   box-sizing: border-box;
   width: 100%;
   height: 27px;
@@ -38,7 +40,8 @@
   outline: none;
 }
 
-.auth__input + .auth__input {
+/* cada campo agrupa su input y su mensaje de error */
+.auth__field + .auth__field {
   margin-top: 30px;
 }
 
@@ -48,6 +51,27 @@
 
 .auth__input:focus {
   border-bottom-color: #fff;
+}
+
+/* se repite con :focus para que la línea siga roja mientras el usuario corrige el campo */
+.auth__input_type_error,
+.auth__input_type_error:focus {
+  border-bottom-color: #f00;
+}
+
+/* el error ocupa su propio espacio debajo del input, como en el sprint 9: si el mensaje
+necesita dos líneas, el formulario crece en vez de montar el texto sobre el campo siguiente.
+vacío no ocupa altura, así que sin errores se respetan las medidas del diseño */
+.auth__error {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  line-height: 15px;
+  color: #f00;
+}
+
+.auth__error:not(:empty) {
+  margin-top: 5px;
 }
 
 .auth__button {
@@ -66,6 +90,13 @@
 
 .auth__button:hover {
   opacity: 0.85;
+}
+
+/* botón inactivo mientras haya campos inválidos; se repite con :hover para que no reaccione al cursor */
+.auth__button_disabled,
+.auth__button_disabled:hover {
+  opacity: 0.3;
+  cursor: default;
 }
 
 .auth__text {
