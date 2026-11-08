@@ -3,7 +3,6 @@
   max-width: 880px;
   width: 100%;
   display: flex;
-  /* el logo a la izquierda y el enlace o los datos del usuario a la derecha */
   justify-content: space-between;
   align-items: flex-start;
   margin-top: 45px;
@@ -11,7 +10,6 @@
   border-bottom: 1px solid #545454;
 }
 
-/* en el diseño, el texto de la derecha queda 6px más abajo que el borde superior del logo */
 .header__link,
 .header__user {
   margin-top: 6px;
@@ -55,7 +53,6 @@
   opacity: 0.6;
 }
 
-/* el botón de menú (☰) y el panel desplegable solo existen en móvil */
 .header__menu-button,
 .header__menu {
   display: none;
@@ -63,7 +60,6 @@
 
 @media screen and (max-width: 880px) {
   .header {
-    /* border-box hace que el padding quede dentro de los 320px, en lugar de sumarse al ancho */
     box-sizing: border-box;
     padding: 0 30px 32px;
     max-width: 320px;
@@ -72,7 +68,6 @@
     margin-bottom: 36px;
   }
 
-  /* el logo de Figma móvil mide 126×24; la imagen escala de forma proporcional */
   .header__logo {
     width: 126px;
     height: 24px;
@@ -83,18 +78,15 @@
     line-height: 17px;
   }
 
-  /* en móvil el email y "Cerrar sesión" no caben junto al logo: pasan al menú desplegable */
   .header__user {
     display: none;
   }
 
-  /* las tres barras quedan 4px más abajo que el borde superior del logo.
-  se usa transform en lugar de margin-top porque transform mueve el elemento solo visualmente:
-  con margin, el ícono sobresaldría 1px por debajo del logo y estiraría el encabezado */
   .header__menu-button {
     display: block;
     width: 24px;
     height: 21px;
+    /* transform en lugar de margin: desplaza el ícono sin aumentar la altura del encabezado */
     transform: translateY(4px);
     padding: 0;
     border: none;
@@ -106,19 +98,15 @@
     opacity: 0.6;
   }
 
-  /* con el menú abierto, el mismo botón muestra una X para cerrarlo */
   .header__menu-button_opened {
     background-image: url('../images/close-icon-mobile.svg');
     background-size: 21px 21px;
   }
 
-  /* panel que se despliega encima del encabezado con el email y "Cerrar sesión".
-  reutiliza .header__email y .header__button, que ya tienen el tamaño y los colores del diseño */
   .header__menu {
     box-sizing: border-box;
     width: 100%;
     max-width: 320px;
-    /* 40px arriba y abajo, y 18px entre el email y el botón, como en Figma */
     padding: 40px 0;
     display: flex;
     flex-direction: column;
@@ -127,8 +115,7 @@
     border-bottom: 1px solid #545454;
   }
 
-  /* "+" selecciona el .header que va justo después del panel, es decir, solo cuando el menú está abierto.
-  en ese caso Figma deja 26px entre la línea del panel y el logo, en lugar de 28px */
+  /* solo se aplica con el menú abierto, cuando el panel va justo antes del encabezado */
   .header__menu + .header {
     margin-top: 26px;
   }

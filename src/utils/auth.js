@@ -1,9 +1,6 @@
-/* auth.js reúne las peticiones de registro y autorización.
-usa un servidor distinto al de api.js: este solo gestiona usuarios y tokens,
-mientras que tarjetas y perfil siguen en around-api */
+// servidor de autenticación de TripleTen; las tarjetas y el perfil se piden a otra API en api.js
 const BASE_URL = 'https://se-register-api.en.tripleten-services.com/v1';
 
-// igual que en api.js: si la respuesta es correcta devolvemos el JSON, si no, rechazamos la promesa
 function checkResponse(res) {
   if (res.ok) {
     return res.json();
@@ -11,7 +8,6 @@ function checkResponse(res) {
   return Promise.reject(`Error: ${res.status}`);
 }
 
-// crea un usuario nuevo; el servidor responde { data: { _id, email } }
 export function register(email, password) {
   return fetch(`${BASE_URL}/signup`, {
     method: 'POST',
@@ -20,7 +16,6 @@ export function register(email, password) {
   }).then(checkResponse);
 }
 
-// inicia sesión; si los datos son correctos, el servidor responde { token }
 export function authorize(email, password) {
   return fetch(`${BASE_URL}/signin`, {
     method: 'POST',
@@ -29,8 +24,6 @@ export function authorize(email, password) {
   }).then(checkResponse);
 }
 
-/* comprueba que un token guardado sigue siendo válido; responde { data: { _id, email } }.
-el token va en el encabezado Authorization con el prefijo "Bearer " */
 export function checkToken(token) {
   return fetch(`${BASE_URL}/users/me`, {
     method: 'GET',

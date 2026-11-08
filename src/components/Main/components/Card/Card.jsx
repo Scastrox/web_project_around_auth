@@ -8,7 +8,6 @@ export default function Card(props) {
   const { name, link, isLiked, owner } = card;
   const { currentUser } = useContext(CurrentUserContext);
 
-  // esta API envía owner como string (el _id); si llegara como objeto, usamos owner._id
   const isOwn = (owner?._id ?? owner) === currentUser._id;
 
   function handleLikeClick() {
@@ -19,7 +18,6 @@ export default function Card(props) {
     onCardDelete(card);
   }
 
-  // sin title, para que Popup renderice el diseño de imagen
   const imageComponent = { children: <ImagePopup card={card} /> };
   const removeCardComponent = {
     title: '¿Estás seguro?',

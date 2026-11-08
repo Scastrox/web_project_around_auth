@@ -4,8 +4,8 @@ import useFormValidation from '../../../../../utils/useFormValidation.js';
 
 export default function EditAvatar() {
   const { handleUpdateAvatar } = useContext(CurrentUserContext);
+  // el valor se lee con la ref al enviar; onChange del input solo se usa para validar
   const avatarRef = useRef(null);
-  // empieza como inválido porque el campo está vacío
   const { errors, isValid, validateInput } = useFormValidation();
 
   function handleSubmit(event) {
@@ -25,7 +25,6 @@ export default function EditAvatar() {
       onSubmit={handleSubmit}
     >
       <fieldset className="popup__form-fieldset">
-        {/* el valor se sigue leyendo con la ref; onChange solo se usa para validar mientras se escribe */}
         <input
           className={`popup__form-field-input ${errors.avatar ? 'popup__form-field-input-type-error' : ''}`}
           id="avatar-input"

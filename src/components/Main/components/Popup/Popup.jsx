@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 
 export default function Popup(props) {
-  // los hijos son el contenido de la ventana emergente
   const { title, children, onClose } = props;
 
   useEffect(() => {
@@ -15,7 +14,6 @@ export default function Popup(props) {
     return () => document.removeEventListener('keydown', handleEscape);
   }, [onClose]);
 
-  // solo cierra si el clic cae en el fondo, no dentro del contenedor
   function handleOverlayClick(evt) {
     if (evt.target === evt.currentTarget) {
       onClose();
@@ -24,7 +22,6 @@ export default function Popup(props) {
 
   return (
     <div className="popup" onClick={handleOverlayClick}>
-      {/* el popup de imagen no lleva título y usa su propio contenedor */}
       <div className={title ? 'popup__container' : 'popup__image'}>
         <button
           aria-label="Cerrar ventana emergente"

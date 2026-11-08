@@ -20,8 +20,6 @@
 .gallery__card-image {
   width: 282px;
   height: 282px;
-  /* cover llena el cuadrado sin deformar la foto: conserva su proporción y recorta lo que sobra.
-  sin esto, las imágenes que no son cuadradas se estiran o se aplastan */
   object-fit: cover;
 }
 

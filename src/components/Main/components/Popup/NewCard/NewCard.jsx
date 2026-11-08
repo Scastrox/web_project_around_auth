@@ -7,7 +7,6 @@ export default function NewCard() {
 
   const [name, setName] = useState('');
   const [link, setLink] = useState('');
-  // empieza como inválido porque los dos campos están vacíos
   const { errors, isValid, validateInput } = useFormValidation();
 
   function handleNameChange(event) {

@@ -3,13 +3,10 @@ import { Link } from 'react-router-dom';
 import useFormValidation from '../../utils/useFormValidation.js';
 
 export default function Register(props) {
-  // onRegister viene de App: Register solo recoge los datos, la petición a la API ocurre en App
   const { onRegister } = props;
 
-  // componentes controlados: React guarda lo que el usuario escribe en cada campo
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  // errores de cada campo y validez del formulario completo
   const { errors, isValid, validateInput } = useFormValidation();
 
   function handleEmailChange(evt) {
@@ -23,7 +20,6 @@ export default function Register(props) {
   }
 
   function handleSubmit(evt) {
-    // evita que el navegador recargue la página al enviar el formulario
     evt.preventDefault();
     onRegister(email, password);
   }
@@ -31,7 +27,6 @@ export default function Register(props) {
   return (
     <section className="auth">
       <h1 className="auth__title">Regístrate</h1>
-      {/* noValidate desactiva los avisos emergentes del navegador: los errores se muestran en los span */}
       <form className="auth__form" name="register-form" noValidate onSubmit={handleSubmit}>
         <div className="auth__field">
           <input

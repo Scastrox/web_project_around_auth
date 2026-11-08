@@ -3,13 +3,10 @@ import { Link } from 'react-router-dom';
 import useFormValidation from '../../utils/useFormValidation.js';
 
 export default function Login(props) {
-  // onLogin viene de App: Login solo recoge los datos, la petición a la API ocurre en App
   const { onLogin } = props;
 
-  // componentes controlados: React guarda lo que el usuario escribe en cada campo
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  // errores de cada campo y validez del formulario completo
   const { errors, isValid, validateInput } = useFormValidation();
 
   function handleEmailChange(evt) {
@@ -23,7 +20,6 @@ export default function Login(props) {
   }
 
   function handleSubmit(evt) {
-    // evita que el navegador recargue la página al enviar el formulario
     evt.preventDefault();
     onLogin(email, password);
   }
@@ -31,7 +27,6 @@ export default function Login(props) {
   return (
     <section className="auth">
       <h1 className="auth__title">Inicia sesión</h1>
-      {/* noValidate desactiva los avisos emergentes del navegador: los errores se muestran en los span */}
       <form className="auth__form" name="login-form" noValidate onSubmit={handleSubmit}>
         <div className="auth__field">
           <input
@@ -69,7 +64,6 @@ export default function Login(props) {
       </form>
       <p className="auth__text">
         ¿Aún no eres miembro?{' '}
-        {/* Link cambia la URL sin recargar la página, a diferencia de una etiqueta <a> */}
         <Link className="auth__link" to="/signup">
           Regístrate aquí
         </Link>
