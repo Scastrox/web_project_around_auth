@@ -121,26 +121,6 @@ npm run lint
 npm run build
 ```
 
-## Mejoras a futuro
-
-- **Backend propio unificado**: sustituir las dos APIs de TripleTen por un único servidor de Express que gestione usuarios, autenticación y tarjetas.
-- **Token de la API fuera del código**: el token de la API de Around está escrito en `utils/api.js`; debería cargarse desde variables de entorno.
-- **Indicadores de carga**: mostrar textos como "Guardando…" en los botones mientras se espera la respuesta del servidor.
-- **Mensajes de error personalizados**: mensajes de validación propios en español, independientes del idioma del navegador.
-- **Redirección de usuarios autenticados**: llevar a `/` a un usuario con sesión que visite `/signin` o `/signup`.
-- **Pruebas automatizadas** de los componentes y del flujo de autenticación.
-- **Publicación en GitHub Pages** y capturas de pantalla en este README.
-
-## Cómo contribuir
-
-1. Haz un *fork* del repositorio y clónalo en tu equipo.
-2. Crea una rama para tu cambio: `git checkout -b feat/nombre-del-cambio`.
-3. Instala las dependencias con `npm install` y comprueba que tu cambio funciona con `npm run dev`.
-4. Antes de confirmar, ejecuta `npm run lint` y `npm run build` y asegúrate de que no hay errores.
-5. Usa mensajes de commit descriptivos con un prefijo según el tipo de cambio, por ejemplo `feat:`, `fix:` o `refactor:`.
-6. Respeta las convenciones del proyecto: componentes funcionales, nombres de funciones que empiezan con un verbo y estilos con BEM en el bloque correspondiente de `src/blocks`.
-7. Abre un *pull request* describiendo qué cambia y por qué.
-
 ## Repositorio
 
 [github.com/Scastrox/web_project_around_auth](https://github.com/Scastrox/web_project_around_auth)
