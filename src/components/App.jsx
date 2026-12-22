@@ -153,7 +153,7 @@ function App() {
 
   // las operaciones sobre cards crean un array nuevo con la forma funcional (state) => ..., para que React detecte el cambio
   function handleCardLike(card) {
-    const isLiked = card.isLiked;
+    const isLiked = card.likes.includes(currentUser._id);
 
     api
       .changeLikeStatus(card._id, !isLiked)

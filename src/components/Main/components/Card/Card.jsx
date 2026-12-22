@@ -5,10 +5,12 @@ import CurrentUserContext from '../../../../contexts/CurrentUserContext.js';
 
 export default function Card(props) {
   const { card, onOpenPopup, onCardLike, onCardDelete } = props;
-  const { name, link, isLiked, owner } = card;
+  const { name, link, likes, owner } = card;
   const { currentUser } = useContext(CurrentUserContext);
 
   const isOwn = (owner?._id ?? owner) === currentUser._id;
+  // likes es la lista de _id de los usuarios que dieron "me gusta"
+  const isLiked = likes.includes(currentUser._id);
 
   function handleLikeClick() {
     onCardLike(card);

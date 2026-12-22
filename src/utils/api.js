@@ -65,9 +65,8 @@ class Api {
 }
 
 const api = new Api({
-  baseUrl: 'https://around-api.es.tripleten-services.com/v1',
+  baseUrl: 'https://api.around-scastro.on1a.com',
   headers: {
-    authorization: 'd66a03ef-2db5-44c7-8963-5d86cd4b89e7',
     'Content-Type': 'application/json',
   },
 });
