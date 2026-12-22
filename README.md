@@ -4,6 +4,8 @@ Aplicación web de una sola página (SPA) construida con React, donde los usuari
 
 Proyecto del Sprint 18 del programa de Desarrollo Web de TripleTen.
 
+**Ver la aplicación:** https://around-scastro.on1a.com
+
 ## Funcionalidad
 
 ### Autenticación
@@ -64,7 +66,9 @@ La autenticación usa un **token JWT** que emite el servidor de TripleTen:
 ### Estado y peticiones
 
 - **`App` es el único componente que habla con las APIs.** `Login`, `Register` y las ventanas emergentes solo recogen los datos y llaman a los controladores que reciben (`onLogin`, `onRegister`, `handleUpdateUser`…).
-- Se usan **dos servidores distintos**: `utils/auth.js` se comunica con la API de autenticación (registro, inicio de sesión y validación del token), y `utils/api.js` con la API de Around (tarjetas y perfil).
+- Se usan **dos servidores distintos**: `utils/auth.js` se comunica con la API de autenticación (registro, inicio de sesión y validación del token), que es de TripleTen, y `utils/api.js` con la API de Around (tarjetas y perfil), un [backend propio](https://github.com/Scastrox/web_project_around_express) hecho con Express y MongoDB y publicado en `https://api.around-scastro.on1a.com`.
+- Como la API de Around todavía no recibe el token de la sesión, todas las cuentas comparten el mismo perfil.
+- La API de Around devuelve en `likes` los `_id` de los usuarios que dieron "me gusta" a cada tarjeta. La aplicación busca en esa lista el `_id` del usuario actual para saber si el corazón está activo.
 - `CurrentUserContext` comparte el usuario actual y los controladores de los formularios con los componentes anidados, sin pasarlos por varios niveles de props.
 - Las tarjetas y los datos del perfil se cargan una sola vez, al montar `App`.
 
@@ -120,6 +124,17 @@ npm run lint
 # generar la versión de producción en la carpeta dist
 npm run build
 ```
+
+## Despliegue
+
+La aplicación está publicada en un servidor propio, donde **nginx** sirve los archivos estáticos por HTTPS. Para cualquier ruta que no corresponda a un archivo, como `/signin`, nginx entrega `index.html`, y React Router muestra la página correcta.
+
+```bash
+# genera la versión de producción y la copia al servidor por SSH
+npm run deploy
+```
+
+Este comando necesita una clave SSH con acceso al servidor.
 
 ## Repositorio
 
