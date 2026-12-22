@@ -126,24 +126,26 @@
 
   .profile__container {
     display: grid;
+    grid-template-columns: 1fr;
   }
 
+  /* las columnas laterales miden lo mismo, así el nombre queda centrado aunque el botón de editar esté a su derecha */
   .profile__content {
     display: grid;
-    grid-column: 2 / 5;
-    margin-left: 22px;
+    grid-template-columns: minmax(30px, 1fr) auto minmax(30px, 1fr);
   }
 
-  .profile__picture {
-    margin-bottom: 30px;
-    display: grid;
+  .profile__avatar {
+    grid-column: 1 / 4;
     grid-row: 1 / 2;
     justify-self: center;
+    margin-bottom: 30px;
   }
 
   .profile__info {
     margin-left: 0;
     display: grid;
+    grid-column: 2 / 3;
     grid-row: 2 / 3;
   }
 
@@ -160,7 +162,7 @@
   .profile__info-edit-button {
     margin-bottom: 40px;
     margin-left: 6px;
-    grid-column: 2 / 4;
+    grid-column: 3 / 4;
     grid-row: 2 / 3;
   }
 
